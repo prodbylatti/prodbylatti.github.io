@@ -235,9 +235,10 @@ body{background:var(--night);color:var(--fg);font-family:var(--body);font-size:1
   box-shadow:0 0 0 2px #2c2c31,0 30px 80px rgba(0,0,0,.6);animation:spin 16s linear infinite}
 .fx.vinyl::after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#09090a 0 7%,var(--led) 8% 100%);opacity:.8}
 @keyframes spin{to{transform:rotate(360deg)}}
+:root.lite[data-genre="used"] .fxtint{opacity:.05}
 .fx.street{right:0;bottom:0;width:min(66vw,720px);height:min(100vh,1080px);background:url("used-street.jpg") center/cover no-repeat;opacity:.3;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 55%),linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 55%),linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);mask-composite:intersect,intersect}
-@media (max-width:700px){.fx.street{width:88vw;height:62vh;opacity:.8}}
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.04) 14%,rgba(0,0,0,.16) 30%,rgba(0,0,0,.4) 48%,rgba(0,0,0,.72) 66%,#000 86%),linear-gradient(to right,transparent 0,rgba(0,0,0,.05) 10%,rgba(0,0,0,.22) 24%,rgba(0,0,0,.55) 38%,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.22) 86%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.04) 14%,rgba(0,0,0,.16) 30%,rgba(0,0,0,.4) 48%,rgba(0,0,0,.72) 66%,#000 86%),linear-gradient(to right,transparent 0,rgba(0,0,0,.05) 10%,rgba(0,0,0,.22) 24%,rgba(0,0,0,.55) 38%,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.22) 86%,transparent 100%);mask-composite:intersect,intersect}
+@media (max-width:700px){.fx.street{width:100vw;height:100vh}}
 @media (max-width:700px){.fx.ring{right:-14vmin;bottom:8vh}.fx.wv{top:30vh;height:40vh}.fx.vinyl{right:-28vmin;bottom:-22vmin}}
 /* frosted-glass cards: the section's motion glows through them */
 .grid .beat{background:color-mix(in srgb,var(--panel) 58%,transparent);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
