@@ -109,8 +109,8 @@
   --dim:#8f8f99;
   --radius:4px;
   --h1-track:-.03em;
-  --hero:url("used.jpg");
-  --hero-pos:center 60%;
+  --hero:url("purple-desk.jpg");
+  --hero-pos:center 50%;
   --hero-filter:grayscale(1) brightness(.7) contrast(1.25);
 }
 :root[data-genre="about"]{
@@ -619,7 +619,7 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
       photos: ['red-mirror.jpg', 'red-desk.jpg', 'red-room.jpg'] },
     { id: 'used', label: 'USED', color: '#cfcfd6', noDownload: true, blurb: 'Already taken. These are for listening only.',
       lede: 'Beats that already found their artist. Preview them here; they’re not available to download.',
-      photos: ['used.jpg'] }
+      photos: ['purple-desk.jpg', 'red-desk.jpg', 'studio.jpg'] }
   ];
   const root = document.documentElement;
   // ---- Language: Italian for Italian browsers (or ?lang=it / the EN-IT switch), English for everyone else ----
@@ -732,7 +732,7 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
       FXLOOPS.chill = scopeLoop(c);
     },
     used(s) {
-      mk('fx vinyl', s); mk('fx grain', s); mk('fx flicker', s);
+      mk('fx grain', s); mk('fx flicker', s);
       for (let i = 0; i < 5; i++) { const sc = mk('fx scratch', s); sc.style.left = R(4, 96).toFixed(1) + '%'; sc.style.setProperty('--d', R(5, 11).toFixed(1) + 's'); sc.style.animationDelay = '-' + R(0, 8).toFixed(1) + 's'; }
     }
   };
