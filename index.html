@@ -235,8 +235,8 @@ body{background:var(--night);color:var(--fg);font-family:var(--body);font-size:1
   box-shadow:0 0 0 2px #2c2c31,0 30px 80px rgba(0,0,0,.6);animation:spin 16s linear infinite}
 .fx.vinyl::after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#09090a 0 7%,var(--led) 8% 100%);opacity:.8}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fx.street{right:0;bottom:0;width:min(66vw,720px);height:min(100vh,1080px);background:url("used-street.jpg") center/cover no-repeat;opacity:1;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);mask-composite:intersect}
+.fx.street{right:0;bottom:0;width:min(66vw,720px);height:min(100vh,1080px);background:url("used-street.jpg") center/cover no-repeat;opacity:.3;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 55%),linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 55%),linear-gradient(to right,transparent 0,#000 50%),radial-gradient(ellipse 78% 74% at 60% 50%,#000 48%,transparent 100%);mask-composite:intersect,intersect}
 @media (max-width:700px){.fx.street{width:88vw;height:62vh;opacity:.8}}
 @media (max-width:700px){.fx.ring{right:-14vmin;bottom:8vh}.fx.wv{top:30vh;height:40vh}.fx.vinyl{right:-28vmin;bottom:-22vmin}}
 /* frosted-glass cards: the section's motion glows through them */
@@ -735,7 +735,11 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
       FXLOOPS.chill = scopeLoop(c);
     },
     used(s) {
-      mk('fx street', s); mk('fx grain', s); mk('fx flicker', s);
+      const st = mk('fx street', s);
+      // the street photo gets brighter the further down the page you scroll
+      const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; const f = m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; st.style.opacity = (.16 + .4 * f).toFixed(3); };
+      addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+      mk('fx grain', s); mk('fx flicker', s);
       for (let i = 0; i < 5; i++) { const sc = mk('fx scratch', s); sc.style.left = R(4, 96).toFixed(1) + '%'; sc.style.setProperty('--d', R(5, 11).toFixed(1) + 's'); sc.style.animationDelay = '-' + R(0, 8).toFixed(1) + 's'; }
     }
   };
